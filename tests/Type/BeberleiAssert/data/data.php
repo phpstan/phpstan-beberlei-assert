@@ -219,6 +219,15 @@ class Foo
 		\PHPStan\Testing\assertType('Assert\AssertionChain<mixed>-all', $assertThatAllFunction);
 	}
 
+	/**
+	 * @param array<string, mixed> $payload
+	 */
+	public function chainedAssertions(array $payload): void
+	{
+		Assert::that($payload['percent'])->nullOr()->string()->numeric();
+		\PHPStan\Testing\assertType('numeric-string|null', $payload['percent']);
+	}
+
 	public function doBaz(array $a): void
 	{
 		if (rand(0, 1)) {
