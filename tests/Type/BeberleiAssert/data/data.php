@@ -234,6 +234,15 @@ class Foo
 		Assertion::integerish($a);
 		\PHPStan\Testing\assertType('float|int|numeric-string', $a);
 	}
+
+	public function checkChoices($format, $number): void
+	{
+		Assertion::inArray($format, ['csv', 'xlsx']);
+		\PHPStan\Testing\assertType("'csv'|'xlsx'", $format);
+
+		Assertion::choice($number, [1, 2]);
+		\PHPStan\Testing\assertType('1|2', $number);
+	}
 }
 
 class Bar

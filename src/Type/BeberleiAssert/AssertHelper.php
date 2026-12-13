@@ -321,6 +321,10 @@ class AssertHelper
 					new Name('is_callable'),
 					[$value],
 				),
+				'choice' => static fn (Scope $scope, Arg $value, Arg $choices): Expr => new FuncCall(
+					new Name('in_array'),
+					[$value, $choices, new Arg(new ConstFetch(new Name('true')))],
+				),
 				'isArray' => static fn (Scope $scope, Arg $value): Expr => new FuncCall(
 					new Name('is_array'),
 					[$value],
@@ -435,6 +439,7 @@ class AssertHelper
 					),
 				),
 			];
+			self::$resolvers['inArray'] = self::$resolvers['choice'];
 		}
 
 		$assertionsResultingAtLeastInNonEmptyString = [
