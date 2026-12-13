@@ -52,6 +52,22 @@ class AssertionChainTypeSpecifyingExtension implements MethodTypeSpecifyingExten
 		TypeSpecifierContext $context
 	): SpecifiedTypes
 	{
+		$types = $this->specifyCurrentAssertion($methodReflection, $node, $scope);
+		// In a condition PHPStan checks the current call for redundant assertions.
+		// Only combine the chain when applying its effects after a statement.
+		if (!$context->null() || !$node->var instanceof MethodCall) {
+			return $types;
+		}
+
+		return $types->unionWith($this->typeSpecifier->specifyTypesInCondition($scope, $node->var, $context));
+	}
+
+	private function specifyCurrentAssertion(
+		MethodReflection $methodReflection,
+		MethodCall $node,
+		Scope $scope
+	): SpecifiedTypes
+	{
 		$calledOnType = $scope->getType($node->var);
 		if (!$calledOnType instanceof AssertThatType
 			&& !$calledOnType instanceof AssertThatNullOrType
